@@ -24,7 +24,12 @@ OMDB_URL = "https://www.omdbapi.com/"
 TMDB_ANIMATION_GENRE = 16
 TIMEOUT = 10
 CAST_SIZE = 12
+import socket
 
+from urllib3.util import connection as urllib3_connection
+
+# Render's network has no IPv6 route, which gives "Network is unreachable" for hosts that list IPv6 first.
+urllib3_connection.allowed_gai_family = lambda: socket.AF_INET
 session = requests.Session()
 
 
